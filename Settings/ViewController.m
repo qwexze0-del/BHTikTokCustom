@@ -127,7 +127,7 @@ typedef NS_ENUM(NSInteger, BHDesignStyle) {
             self.glassBackdropView.effect = [self currentGlassBackdropEffect];
             self.staticTable.backgroundColor = [UIColor clearColor];
             self.staticTable.separatorColor = [[UIColor whiteColor] colorWithAlphaComponent:0.14];
-            if (@available(iOS 15.0, *)) {
+            {
                 UINavigationBarAppearance *navApp = [[UINavigationBarAppearance alloc] init];
                 [navApp configureWithTransparentBackground];
                 navApp.backgroundEffect = [self currentGlassBackdropEffect];
@@ -143,7 +143,7 @@ typedef NS_ENUM(NSInteger, BHDesignStyle) {
             self.glassBackdropView.hidden = YES;
             self.staticTable.backgroundColor = [UIColor blackColor];
             self.staticTable.separatorColor = [UIColor colorWithWhite:0.18 alpha:1.0];
-            if (@available(iOS 15.0, *)) {
+            {
                 UINavigationBarAppearance *navApp = [[UINavigationBarAppearance alloc] init];
                 [navApp configureWithOpaqueBackground];
                 navApp.backgroundColor = [UIColor blackColor];
@@ -159,7 +159,7 @@ typedef NS_ENUM(NSInteger, BHDesignStyle) {
             self.glassBackdropView.hidden = YES;
             self.staticTable.backgroundColor = [UIColor systemGroupedBackgroundColor];
             self.staticTable.separatorColor = [UIColor separatorColor];
-            if (@available(iOS 15.0, *)) {
+            {
                 UINavigationBarAppearance *navApp = [[UINavigationBarAppearance alloc] init];
                 [navApp configureWithDefaultBackground];
                 self.navigationController.navigationBar.standardAppearance = navApp;
