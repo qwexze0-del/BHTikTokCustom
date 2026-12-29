@@ -18,7 +18,10 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential git curl unzip dpkg-dev fakeroot perl xz-utils lzma
+          sudo apt-get install -y build-essential git curl unzip dpkg-dev fakeroot perl xz-utils lzma libtinfo6 zlib1g
+          if [ ! -e /usr/lib/x86_64-linux-gnu/libtinfo.so.5 ] && [ -e /usr/lib/x86_64-linux-gnu/libtinfo.so.6 ]; then
+            sudo ln -sf /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5
+          fi
 
       - name: Set up ldid, Theos, iOS 16.5 SDK, and Linux toolchain
         run: |
