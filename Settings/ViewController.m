@@ -135,7 +135,7 @@ typedef NS_ENUM(NSInteger, BHDesignStyle) {
                 self.navigationController.navigationBar.standardAppearance = navApp;
                 self.navigationController.navigationBar.scrollEdgeAppearance = navApp;
             }
-            self.navigationController.navigationBar.tintColor = [UIColor systemCyanColor];
+            self.navigationController.navigationBar.tintColor = [UIColor colorWithRed:0.20 green:0.68 blue:0.90 alpha:1.0];
         } else if (style == BHDesignStyleAMOLED) {
             self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
             self.view.backgroundColor = [UIColor blackColor];
@@ -282,7 +282,7 @@ typedef NS_ENUM(NSInteger, BHDesignStyle) {
         seg.selectedSegmentIndex = [self currentDesignStyle];
         [seg addTarget:self action:@selector(designStyleChanged:) forControlEvents:UIControlEventValueChanged];
         if ([self currentDesignStyle] == BHDesignStyleLiquidGlass) {
-            seg.selectedSegmentTintColor = [[UIColor systemCyanColor] colorWithAlphaComponent:0.45];
+            seg.selectedSegmentTintColor = [[UIColor colorWithRed:0.20 green:0.68 blue:0.90 alpha:1.0] colorWithAlphaComponent:0.45];
             [seg setTitleTextAttributes:@{NSForegroundColorAttributeName: [UIColor whiteColor]} forState:UIControlStateNormal];
             [seg setTitleTextAttributes:@{NSForegroundColorAttributeName: [UIColor whiteColor]} forState:UIControlStateSelected];
         }
@@ -618,19 +618,19 @@ typedef NS_ENUM(NSInteger, BHDesignStyle) {
         switch (indexPath.row) {
             case 0:
                 cell.textLabel.text = @"Raul Saeed";
-                cell.textLabel.textColor = [UIColor systemCyanColor];
+                cell.textLabel.textColor = [UIColor colorWithRed:0.20 green:0.68 blue:0.90 alpha:1.0];
                 cell.detailTextLabel.text = @"Github Page";
                 cell.imageView.image = [UIImage systemImageNamed:@"link"];
                 return cell;
             case 1:
                 cell.textLabel.text = @"Raul Saeed";
-                cell.textLabel.textColor = [UIColor systemCyanColor];
+                cell.textLabel.textColor = [UIColor colorWithRed:0.20 green:0.68 blue:0.90 alpha:1.0];
                 cell.detailTextLabel.text = @"X Page";
                 cell.imageView.image = [UIImage systemImageNamed:@"link"];
                 return cell;
             case 2:
                 cell.textLabel.text = @"Buy Me A Coffe";
-                cell.textLabel.textColor = [UIColor systemCyanColor];
+                cell.textLabel.textColor = [UIColor colorWithRed:0.20 green:0.68 blue:0.90 alpha:1.0];
                 cell.detailTextLabel.text = @"To keep me Motivated and the Tweak Updated.";
                 cell.imageView.tintColor = [UIColor orangeColor];
                 cell.imageView.image = [UIImage systemImageNamed:@"mug.fill"];
@@ -687,7 +687,7 @@ typedef NS_ENUM(NSInteger, BHDesignStyle) {
 
     UISwitch *switchView = [[UISwitch alloc] init];
     if ([self currentDesignStyle] == BHDesignStyleLiquidGlass) {
-        switchView.onTintColor = [UIColor systemCyanColor];
+        switchView.onTintColor = [UIColor colorWithRed:0.20 green:0.68 blue:0.90 alpha:1.0];
     } else if ([self currentDesignStyle] == BHDesignStyleAMOLED) {
         switchView.onTintColor = [UIColor systemPinkColor];
     }
