@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -15,17 +15,33 @@ jobs:
         with:
           submodules: false
 
-      - name: Install dependencies
+      - name: Install build dependencies
         run: |
-          brew install ldid xz
+          sudo apt-get update
+          sudo apt-get install -y build-essential git curl unzip ldid dpkg-dev fakeroot perl xz-utils
 
-      - name: Set up Theos
+      - name: Set up Theos and iOS 16.5 SDK (Linux toolchain)
         run: |
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          curl -sSL https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz -o /tmp/sdk.tar.xz || \
+            curl -sSL https://github.com/xybp888/iOS-SDKs/releases/download/iOS-SDKs/iPhoneOS16.5.sdk.tar.xz -o /tmp/sdk.tar.xz
+          mkdir -p "$HOME/theos/sdks"
+          tar -xf /tmp/sdk.tar.xz -C "$HOME/theos/sdks"
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
 
-      - name: Build standalone dylib (for Sideloadly / Feather / SideStore / TrollFools)
+      - name: Install Theos Linux iOS toolchain
         run: |
+          curl -sSL https://github.com/sbingner/llvm-project/releases/latest/download/linux-ios-arm64e-clang-toolchain.tar.lzma -o /tmp/toolchain.tar.lzma || \
+            curl -sSL https://github.com/kabiroberai/swift-toolchain-linux/releases/download/v2.4.0/swift-5.9-ubuntu22.04.tar.gz -o /tmp/toolchain.tar.gz
+          mkdir -p "$HOME/theos/toolchain/linux/iphone"
+          if [ -f /tmp/toolchain.tar.lzma ]; then
+            tar --lzma -xf /tmp/toolchain.tar.lzma -C "$HOME/theos/toolchain/linux/iphone" --strip-components=1 || true
+          fi
+          ls -la "$HOME/theos/toolchain/linux/iphone" || true
+
+      - name: Build BHTikTokCustom (arm64 rootless + standalone dylib)
+        run: |
+          export THEOS="$HOME/theos"
           make clean || true
           make THEOS_PACKAGE_SCHEME=rootless ARCHS=arm64 FINALPACKAGE=1
           mkdir -p dist
